@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+  <!-- Iconos (opcional) -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Estilo opcional -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="red darken-2">
+    <div class="nav-wrapper container">
+      <a href="/" class="brand-logo">Mi Sitio</a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/about">Acerca de</a></li>
+        <li class="active"><a href="/pokedex">Pokédex</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="margin-top: 24px;">
+    <div class="row">
+      <div class="col s12 m6">
+        <h5 class="header">Agregar Pokémon</h5>
+
+        <form action="/pokedex" method="POST">
+          <div class="input-field">
+            <input id="number" name="number" type="number" min="1" required>
+            <label for="number"># Pokédex (ej. 25)</label>
+          </div>
+
+          <div class="input-field">
+            <input id="name" name="name" type="text" required>
+            <label for="name">Nombre (ej. Pikachu)</label>
+          </div>
+
+          <div class="input-field">
+            <input id="type1" name="type1" type="text" required>
+            <label for="type1">Tipo 1 (ej. Electric)</label>
+          </div>
+
+          <div class="input-field">
+            <input id="type2" name="type2" type="text">
+            <label for="type2">Tipo 2 (opcional)</label>
+          </div>
+
+          <div class="input-field">
+            <input id="region" name="region" type="text" required>
+            <label for="region">Región (ej. Kanto)</label>
+          </div>
+
+          <div class="input-field">
+            <input id="hp" name="hp" type="number" min="1" required>
+            <label for="hp">HP</label>
+          </div>
+
+          <div class="section">
+            <button type="submit" class="btn waves-effect waves-light red">
+              <i class="material-icons left">add</i>Agregar
+            </button>
+
+            <!-- Botón reset opcional -->
+            <button formaction="/pokedex/reset" formmethod="POST" class="btn-flat waves-effect">
+              <i class="material-icons left">delete_sweep</i>Resetear
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col s12 m6">
+        <h5 class="header">Listado</h5>
+
+        <% if (pokedex.length === 0) { %>
+          <p class="grey-text">Aún no hay registros. Agrega tu primer Pokémon.</p>
+        <% } else { %>
+          <table class="striped responsive-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Tipo 1</th>
+                <th>Tipo 2</th>
+                <th>Región</th>
+                <th>HP</th>
+                <th class="center-align">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% pokedex.forEach(p => { %>
+                <tr>
+                  <td><%= p.id %></td>
+                  <td><%= p.number %></td>
+                  <td><%= p.name %></td>
+                  <td><%= p.type1 %></td>
+                  <td><%= p.type2 || '-' %></td>
+                  <td><%= p.region %></td>
+                  <td><%= p.hp %></td>
+                  <td class="center-align">
+                    <form action="/pokedex/delete/<%= p.id %>" method="POST" style="display:inline;">
+                      <button class="btn-flat waves-effect" title="Eliminar">
+                        <i class="material-icons">delete</i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer red darken-2">
+    <div class="container">
+      <div class="row">
+        <div class="col s12">Pokédex demo • Materialize</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <!-- Inicialización de labels flotantes -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      M.updateTextFields();
+    });
+  </script>
+</body>
+</html>
